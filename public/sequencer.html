@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeatForge — Sequencer</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dark-theme">
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+      <div class="top-left">
+        <a href="/" class="back-link">←</a>
+        <span class="room-name" id="roomName">Loading...</span>
+        <span class="user-count" id="userCount">0 人在线</span>
+      </div>
+      <div class="transport">
+        <button id="btnPlay" class="btn btn-transport" title="播放">▶</button>
+        <button id="btnStop" class="btn btn-transport" title="停止">■</button>
+        <div class="bpm-control">
+          <label>BPM</label>
+          <input type="range" id="bpmSlider" min="40" max="300" value="120">
+          <span id="bpmValue">120</span>
+        </div>
+        <div class="swing-control">
+          <label>Swing</label>
+          <input type="range" id="swingSlider" min="0" max="100" value="0">
+          <span id="swingValue">0%</span>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="nickname" id="nickname">-</span>
+      </div>
+    </header>
+
+    <!-- 主区域 -->
+    <div class="main-area">
+      <!-- 工具栏 -->
+      <aside class="toolbar">
+        <div class="tool-section">
+          <h3>Pattern</h3>
+          <div id="patternList" class="pattern-list"></div>
+          <button id="btnAddPattern" class="btn btn-small">+ 新建</button>
+        </div>
+        <div class="tool-section">
+          <h3>音量</h3>
+          <div id="volumeControls" class="volume-controls"></div>
+        </div>
+      </aside>
+
+      <!-- 节拍网格 -->
+      <div class="grid-wrapper">
+        <div class="step-numbers" id="stepNumbers"></div>
+        <div class="grid" id="grid"></div>
+        <div class="playhead" id="playhead"></div>
+      </div>
+
+      <!-- 右侧面板 -->
+      <aside class="right-panel">
+        <div class="users-section">
+          <h3>在线用户</h3>
+          <div id="userList" class="user-list"></div>
+        </div>
+        <div class="chat-section">
+          <h3>聊天</h3>
+          <div id="chatMessages" class="chat-messages"></div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="发消息..." maxlength="200">
+            <button id="btnSend" class="btn btn-small">发送</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/sequencer.js"></script>
+  <script src="/js/client.js"></script>
+  <script src="/js/chat.js"></script>
+  <script>
+    // 从 URL 获取参数
+    const params = new URLSearchParams(window.location.search);
+    const roomId = params.get('room');
+    const nickname = params.get('nick') || 'Anonymous';
+    document.getElementById('nickname').textContent = nickname;
+
+    if (!roomId) {
+      window.location.href = '/';
+    } else {
+      initApp(roomId, nickname);
+    }
+  </script>
+</body>
+</html>

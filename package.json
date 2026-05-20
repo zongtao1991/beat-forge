@@ -1,0 +1,15 @@
+{
+  "name": "beat-forge",
+  "version": "1.0.0",
+  "description": "协作音乐节拍器 — 实时多人节拍创作",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "better-sqlite3": "^9.4.3",
+    "nanoid": "^3.3.7"
+  }
+}
